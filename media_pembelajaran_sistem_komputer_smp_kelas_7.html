@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Sistem Komputer - SMP Kelas 7</title>
+    <!-- Memuat Tailwind CSS untuk styling modern dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f9ff;
+            color: #1e293b;
+        }
+        /* Animasi halus untuk perpindahan tab */
+        .tab-content {
+            animation: fadeIn 0.35s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Efek kartu hardware aktif */
+        .hw-card.active {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.15);
+            transform: translateY(-2px);
+        }
+        /* Efek drag and drop */
+        .draggable-item {
+            cursor: grab;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .draggable-item:active {
+            cursor: grabbing;
+            transform: scale(0.96);
+        }
+        .drop-zone.drag-over {
+            border-color: #2563eb;
+            background-color: #dbeafe;
+            transform: scale(1.02);
+        }
+        /* Animasi step simulasi */
+        .sim-step.active-step {
+            border-color: #4f46e5;
+            background-color: #eef2ff;
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header Utama -->
+    <header class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 p-2.5 rounded-2xl backdrop-blur-sm">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                        <line x1="8" y1="21" x2="16" y2="21"></line>
+                        <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">Sistem Komputer</h1>
+                    <p class="text-xs md:text-sm text-blue-100">Media Pembelajaran Informatika • SMP Kelas 7</p>
+                </div>
+            </div>
+
+            <!-- Navigasi Tab -->
+            <nav class="flex flex-wrap justify-center gap-2">
+                <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all bg-white text-blue-700 shadow-md">
+                    1. Hardware
+                </button>
+                <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all bg-white/15 hover:bg-white/25 text-white">
+                    2. Kategori
+                </button>
+                <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all bg-white/15 hover:bg-white/25 text-white">
+                    3. Software
+                </button>
+                <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all bg-white/15 hover:bg-white/25 text-white">
+                    4. Cara Kerja
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 md:py-8">
+
+        <!-- Tujuan Pembelajaran Banner -->
+        <div class="bg-white rounded-2xl p-4 md:p-5 shadow-sm border border-blue-100 mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+                <span class="inline-block bg-blue-100 text-blue-700 text-xs font-bold px-2.5 py-1 rounded-full mb-1">🎯 Tujuan Pembelajaran</span>
+                <p class="text-sm text-slate-600">
+                    Menjelaskan bagian &amp; fungsi <strong>hardware</strong>, mengenal jenis &amp; fungsi <strong>software</strong>, serta memahami <strong>cara kerja sistem komputer</strong>.
+                </p>
+            </div>
+            <div class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-3 py-2 rounded-xl border border-indigo-100 shrink-0">
+                💡 Belajar Mandiri &amp; Interaktif
+            </div>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- BAGIAN 1: MENGENAL PERANGKAT KERAS (CLICK TO EXPLORE) -->
+        <!-- ===================================================== -->
+        <section id="section-1" class="tab-content space-y-6">
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100">
+                <h2 class="text-2xl font-extrabold text-slate-800 mb-2">Bagian 1: Mengenal Perangkat Keras (Hardware)</h2>
+                <p class="text-slate-600 leading-relaxed mb-4">
+                    <strong>Perangkat Keras (Hardware)</strong> adalah semua bagian fisik dari komputer yang dapat kita <strong>lihat</strong> dan <strong>sentuh</strong> secara langsung. Klik salah satu komponen di bawah ini untuk mengetahui nama dan fungsinya!
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+                    <!-- Grid Kartu Komponen Hardware -->
+                    <div class="lg:col-span-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+                        
+                        <!-- Monitor -->
+                        <button onclick="exploreHardware('monitor')" id="hw-btn-monitor" class="hw-card active group bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center gap-3 transition-all focus:outline-none">
+                            <svg class="w-14 h-14 text-slate-700 group-hover:text-blue-600 transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                <rect x="6" y="10" width="52" height="34" rx="4" fill="#dbeafe"/>
+                                <line x1="24" y1="54" x2="40" y2="54" stroke-linecap="round"/>
+                                <line x1="32" y1="44" x2="32" y2="54"/>
+                                <rect x="14" y="18" width="20" height="4" rx="2" fill="#3b82f6" stroke="none"/>
+                                <rect x="14" y="26" width="32" height="3" rx="1.5" fill="#93c5fd" stroke="none"/>
+                            </svg>
+                            <span class="font-bold text-sm text-slate-700 group-hover:text-blue-700">Monitor</span>
+                        </button>
+
+                        <!-- CPU -->
+                        <button onclick="exploreHardware('cpu')" id="hw-btn-cpu" class="hw-card group bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center gap-3 transition-all focus:outline-none">
+                            <svg class="w-14 h-14 text-slate-700 group-hover:text-blue-600 transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                <rect x="16" y="16" width="32" height="32" rx="4" fill="#e0e7ff"/>
+                                <rect x="24" y="24" width="16" height="16" rx="2" fill="#4f46e5" stroke="none"/>
+                                <line x1="22" y1="8" x2="22" y2="16"/><line x1="32" y1="8" x2="32" y2="16"/><line x1="42" y1="8" x2="42" y2="16"/>
+                                <line x1="22" y1="48" x2="22" y2="56"/><line x1="32" y1="48" x2="32" y2="56"/><line x1="42" y1="48" x2="42" y2="56"/>
+                                <line x1="8" y1="22" x2="16" y2="22"/><line x1="8" y1="32" x2="16" y2="32"/><line x1="8" y1="42" x2="16" y2="42"/>
+                                <line x1="48" y1="22" x2="56" y2="22"/><line x1="48" y1="32" x2="56" y2="32"/><line x1="48" y1="42" x2="56" y2="42"/>
+                            </svg>
+                            <span class="font-bold text-sm text-slate-700 group-hover:text-blue-700">CPU</span>
+                        </button>
+
+                        <!-- Keyboard -->
+                        <button onclick="exploreHardware('keyboard')" id="hw-btn-keyboard" class="hw-card group bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center gap-3 transition-all focus:outline-none">
+                            <svg class="w-14 h-14 text-slate-700 group-hover:text-blue-600 transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                <rect x="4" y="18" width="56" height="28" rx="4" fill="#f1f5f9"/>
+                                <rect x="10" y="24" width="6" height="5" rx="1" fill="#64748b" stroke="none"/>
+                                <rect x="19" y="24" width="6" height="5" rx="1" fill="#64748b" stroke="none"/>
+                                <rect x="28" y="24" width="6" height="5" rx="1" fill="#64748b" stroke="none"/>
+                                <rect x="37" y="24" width="6" height="5" rx="1" fill="#64748b" stroke="none"/>
+                                <rect x="46" y="24" width="8" height="5" rx="1" fill="#64748b" stroke="none"/>
+                                <rect x="18" y="34" width="28" height="5" rx="1" fill="#3b82f6" stroke="none"/>
+                            </svg>
+                            <span class="font-bold text-sm text-slate-700 group-hover:text-blue-700">Keyboard</span>
+                        </button>
+
+                        <!-- Mouse -->
+                        <button onclick="exploreHardware('mouse')" id="hw-btn-mouse" class="hw-card group bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center gap-3 transition-all focus:outline-none">
+                            <svg class="w-14 h-14 text-slate-700 group-hover:text-blue-600 transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                <rect x="18" y="10" width="28" height="44" rx="14" fill="#e2e8f0"/>
+                                <line x1="32" y1="10" x2="32" y2="28"/>
+                                <line x1="18" y1="28" x2="46" y2="28"/>
+                                <rect x="29" y="16" width="6" height="8" rx="3" fill="#3b82f6" stroke="none"/>
+                            </svg>
+                            <span class="font-bold text-sm text-slate-700 group-hover:text-blue-700">Mouse</span>
+                        </button>
+
+                        <!-- Speaker -->
+                        <button onclick="exploreHardware('speaker')" id="hw-btn-speaker" class="hw-card group bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center gap-3 transition-all focus:outline-none">
+                            <svg class="w-14 h-14 text-slate-700 group-hover:text-blue-600 transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                <rect x="16" y="8" width="32" height="48" rx="4" fill="#fef3c7"/>
+                                <circle cx="32" cy="22" r="5" fill="#94a3b8"/>
+                                <circle cx="32" cy="40" r="10" fill="#64748b"/>
+                                <circle cx="32" cy="40" r="4" fill="#f8fafc" stroke="none"/>
+                            </svg>
+                            <span class="font-bold text-sm text-slate-700 group-hover:text-blue-700">Speaker</span>
+                        </button>
+
+                        <!-- Printer -->
+                        <button onclick="exploreHardware('printer')" id="hw-btn-printer" class="hw-card group bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center gap-3 transition-all focus:outline-none">
+                            <svg class="w-14 h-14 text-slate-700 group-hover:text-blue-600 transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                <rect x="18" y="10" width="28" height="14" fill="#ffffff"/>
+                                <rect x="8" y="24" width="48" height="22" rx="4" fill="#e2e8f0"/>
+                                <rect x="18" y="38" width="28" height="16" fill="#ffffff"/>
+                                <line x1="23" y1="44" x2="41" y2="44" stroke-width="2" stroke="#94a3b8"/>
+                                <line x1="23" y1="49" x2="36" y2="49" stroke-width="2" stroke="#94a3b8"/>
+                                <circle cx="48" cy="31" r="2" fill="#22c55e" stroke="none"/>
+                            </svg>
+                            <span class="font-bold text-sm text-slate-700 group-hover:text-blue-700">Printer</span>
+                        </button>
+
+                        <!-- RAM -->
+                        <button onclick="exploreHardware('ram')" id="hw-btn-ram" class="hw-card group bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center gap-3 transition-all focus:outline-none">
+                            <svg class="w-14 h-14 text-slate-700 group-hover:text-blue-600 transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                <rect x="6" y="22" width="52" height="20" rx="2" fill="#d1fae5"/>
+                                <rect x="12" y="27" width="8" height="10" rx="1" fill="#334155" stroke="none"/>
+                                <rect x="24" y="27" width="8" height="10" rx="1" fill="#334155" stroke="none"/>
+                                <rect x="36" y="27" width="8" height="10" rx="1" fill="#334155" stroke="none"/>
+                                <rect x="48" y="27" width="6" height="10" rx="1" fill="#334155" stroke="none"/>
+                                <line x1="10" y1="42" x2="10" y2="48" stroke="#f59e0b"/>
+                                <line x1="18" y1="42" x2="18" y2="48" stroke="#f59e0b"/>
+                                <line x1="26" y1="42" x2="26" y2="48" stroke="#f59e0b"/>
+                                <line x1="38" y1="42" x2="38" y2="48" stroke="#f59e0b"/>
+                                <line x1="46" y1="42" x2="46" y2="48" stroke="#f59e0b"/>
+                                <line x1="54" y1="42" x2="54" y2="48" stroke="#f59e0b"/>
+                            </svg>
+                            <span class="font-bold text-sm text-slate-700 group-hover:text-blue-700">RAM</span>
+                        </button>
+
+                        <!-- Motherboard -->
+                        <button onclick="exploreHardware('motherboard')" id="hw-btn-motherboard" class="hw-card group bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center gap-3 transition-all focus:outline-none">
+                            <svg class="w-14 h-14 text-slate-700 group-hover:text-blue-600 transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                <rect x="8" y="8" width="48" height="48" rx="4" fill="#dcfce7"/>
+                                <rect x="16" y="16" width="16" height="16" rx="2" fill="#94a3b8"/>
+                                <rect x="38" y="14" width="6" height="22" rx="1" fill="#3b82f6" stroke="none"/>
+                                <rect x="46" y="14" width="4" height="22" rx="1" fill="#3b82f6" stroke="none"/>
+                                <rect x="16" y="40" width="24" height="8" rx="1" fill="#64748b" stroke="none"/>
+                                <circle cx="46" cy="44" r="4" fill="#f59e0b" stroke="none"/>
+                            </svg>
+                            <span class="font-bold text-sm text-slate-700 group-hover:text-blue-700">Motherboard</span>
+                        </button>
+
+                        <!-- Sound Card -->
+                        <button onclick="exploreHardware('soundcard')" id="hw-btn-soundcard" class="hw-card group bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center gap-3 transition-all focus:outline-none">
+                            <svg class="w-14 h-14 text-slate-700 group-hover:text-blue-600 transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                <rect x="12" y="16" width="44" height="30" rx="3" fill="#fef3c7"/>
+                                <line x1="12" y1="10" x2="12" y2="54" stroke-linecap="round"/>
+                                <rect x="22" y="24" width="14" height="14" rx="2" fill="#334155" stroke="none"/>
+                                <path d="M44 26 Q50 31 44 36" stroke="#f59e0b" fill="none" stroke-linecap="round"/>
+                                <circle cx="42" cy="31" r="2" fill="#f59e0b" stroke="none"/>
+                                <line x1="20" y1="46" x2="20" y2="51" stroke="#f59e0b"/>
+                                <line x1="30" y1="46" x2="30" y2="51" stroke="#f59e0b"/>
+                                <line x1="40" y1="46" x2="40" y2="51" stroke="#f59e0b"/>
+                            </svg>
+                            <span class="font-bold text-sm text-slate-700 group-hover:text-blue-700">Sound Card</span>
+                        </button>
+
+                        <!-- Graphic Card -->
+                        <button onclick="exploreHardware('graphiccard')" id="hw-btn-graphiccard" class="hw-card group bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-400 rounded-2xl p-4 flex flex-col items-center gap-3 transition-all focus:outline-none">
+                            <svg class="w-14 h-14 text-slate-700 group-hover:text-blue-600 transition-colors" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3">
+                                <rect x="10" y="18" width="46" height="26" rx="3" fill="#e2e8f0"/>
+                                <line x1="10" y1="12" x2="10" y2="52" stroke-linecap="round"/>
+                                <circle cx="26" cy="31" r="8" fill="#64748b"/>
+                                <circle cx="44" cy="31" r="8" fill="#64748b"/>
+                                <circle cx="26" cy="31" r="2" fill="#f1f5f9" stroke="none"/>
+                                <circle cx="44" cy="31" r="2" fill="#f1f5f9" stroke="none"/>
+                                <line x1="18" y1="44" x2="18" y2="49" stroke="#f59e0b"/>
+                                <line x1="28" y1="44" x2="28" y2="49" stroke="#f59e0b"/>
+                                <line x1="38" y1="44" x2="38" y2="49" stroke="#f59e0b"/>
+                            </svg>
+                            <span class="font-bold text-sm text-slate-700 group-hover:text-blue-700">Graphic Card</span>
+                        </button>
+                    </div>
+
+                    <!-- Panel Detail Komponen -->
+                    <div id="hw-detail-panel" class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 border-2 border-blue-200 shadow-inner sticky top-28">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span id="hw-detail-emoji" class="text-4xl bg-white p-3 rounded-2xl shadow-sm">🖥️</span>
+                            <div>
+                                <span id="hw-detail-badge" class="inline-block bg-blue-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full mb-1">Output Device</span>
+                                <h3 id="hw-detail-name" class="text-xl font-extrabold text-slate-800">Monitor</h3>
+                            </div>
+                        </div>
+                        <div class="space-y-3 text-sm">
+                            <div class="bg-white/80 rounded-xl p-3.5 border border-blue-100">
+                                <h4 class="font-bold text-blue-800 mb-1">Fungsi Utama:</h4>
+                                <p id="hw-detail-func" class="text-slate-700 leading-relaxed">Menampilkan hasil pengolahan data dari komputer dalam bentuk visual (teks, gambar, dan video) agar bisa dilihat oleh pengguna.</p>
+                            </div>
+                            <div class="bg-white/80 rounded-xl p-3.5 border border-indigo-100">
+                                <h4 class="font-bold text-indigo-800 mb-1">Contoh Sehari-hari:</h4>
+                                <p id="hw-detail-example" class="text-slate-700 leading-relaxed">Saat kamu menonton video pembelajaran atau membaca tugas yang sedang diketik.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- BAGIAN 2: KATEGORI PERANGKAT KERAS (DRAG & DROP)      -->
+        <!-- ===================================================== -->
+        <section id="section-2" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-800">Bagian 2: Kategori Perangkat Keras</h2>
+                        <p class="text-slate-600 text-sm">
+                            <strong>Seret (drag)</strong> gambar perangkat ke kotak kategori yang benar. <em>(Di HP/tablet: cukup <strong>klik perangkat</strong> lalu <strong>klik kotak kategori</strong>!)</em>
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <div class="bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-2 rounded-xl font-bold text-sm">
+                            Skor: <span id="drag-score">0</span> / 8
+                        </div>
+                        <button onclick="resetDragGame()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm px-4 py-2 rounded-xl transition-colors">
+                            🔄 Ulangi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feedback Toast -->
+                <div id="drag-feedback" class="hidden mb-4 p-3 rounded-xl font-semibold text-sm text-center transition-all"></div>
+
+                <!-- Area Perangkat yang akan di-drag -->
+                <div class="bg-slate-50 rounded-2xl p-4 border-2 border-dashed border-slate-300 mb-6">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 text-center">Daftar Perangkat (Tarik atau Klik)</h3>
+                    <div id="draggable-pool" class="flex flex-wrap justify-center gap-3 min-h-[64px]">
+                        <!-- Diisi otomatis oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- 4 Kotak Kategori -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Input -->
+                    <div data-category="input" class="drop-zone bg-sky-50 border-2 border-dashed border-sky-300 rounded-2xl p-4 flex flex-col min-h-[180px] transition-all cursor-pointer" onclick="handleZoneClick('input')">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xl">⌨️</span>
+                            <div>
+                                <h4 class="font-extrabold text-sky-800 text-sm">Input Devices</h4>
+                                <p class="text-[11px] text-sky-600">Memasukkan data/perintah</p>
+                            </div>
+                        </div>
+                        <div class="zone-items flex flex-col gap-2 mt-2 flex-1" id="zone-input"></div>
+                    </div>
+
+                    <!-- Processing -->
+                    <div data-category="process" class="drop-zone bg-purple-50 border-2 border-dashed border-purple-300 rounded-2xl p-4 flex flex-col min-h-[180px] transition-all cursor-pointer" onclick="handleZoneClick('process')">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xl">⚙️</span>
+                            <div>
+                                <h4 class="font-extrabold text-purple-800 text-sm">Processing Devices</h4>
+                                <p class="text-[11px] text-purple-600">Mengolah data menjadi informasi</p>
+                            </div>
+                        </div>
+                        <div class="zone-items flex flex-col gap-2 mt-2 flex-1" id="zone-process"></div>
+                    </div>
+
+                    <!-- Output -->
+                    <div data-category="output" class="drop-zone bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl p-4 flex flex-col min-h-[180px] transition-all cursor-pointer" onclick="handleZoneClick('output')">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xl">🖥️</span>
+                            <div>
+                                <h4 class="font-extrabold text-amber-800 text-sm">Output Devices</h4>
+                                <p class="text-[11px] text-amber-600">Menampilkan hasil olahan</p>
+                            </div>
+                        </div>
+                        <div class="zone-items flex flex-col gap-2 mt-2 flex-1" id="zone-output"></div>
+                    </div>
+
+                    <!-- Storage -->
+                    <div data-category="storage" class="drop-zone bg-emerald-50 border-2 border-dashed border-emerald-300 rounded-2xl p-4 flex flex-col min-h-[180px] transition-all cursor-pointer" onclick="handleZoneClick('storage')">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-xl">💾</span>
+                            <div>
+                                <h4 class="font-extrabold text-emerald-800 text-sm">Storage Devices</h4>
+                                <p class="text-[11px] text-emerald-600">Menyimpan data &amp; file</p>
+                            </div>
+                        </div>
+                        <div class="zone-items flex flex-col gap-2 mt-2 flex-1" id="zone-storage"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- BAGIAN 3: MENGENAL SOFTWARE & KUIS 10 KASUS           -->
+        <!-- ===================================================== -->
+        <section id="section-3" class="tab-content hidden space-y-6">
+            <!-- Penjelasan Materi -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100">
+                <h2 class="text-2xl font-extrabold text-slate-800 mb-2">Bagian 3: Mengenal Perangkat Lunak (Software)</h2>
+                <p class="text-slate-600 leading-relaxed mb-5">
+                    <strong>Perangkat Lunak (Software)</strong> adalah sekumpulan program, instruksi, atau data digital yang memberi perintah kepada perangkat keras agar dapat bekerja. Berbeda dengan hardware, software <strong>tidak bisa disentuh secara fisik</strong>, tetapi bisa kita lihat dan gunakan di layar.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4">
+                        <h3 class="font-bold text-blue-800 mb-2">🖥️ Hardware (Perangkat Keras)</h3>
+                        <ul class="text-sm text-slate-700 space-y-1 list-disc list-inside">
+                            <li>Memiliki wujud fisik (bisa dipegang).</li>
+                            <li>Contoh: Monitor, Mouse, Keyboard, CPU.</li>
+                            <li>Analogi: Seperti <em>tubuh manusia</em>.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4">
+                        <h3 class="font-bold text-indigo-800 mb-2">💿 Software (Perangkat Lunak)</h3>
+                        <ul class="text-sm text-slate-700 space-y-1 list-disc list-inside">
+                            <li>Berupa data/program (tidak bisa dipegang).</li>
+                            <li>Contoh: Windows, Chrome, Word, Canva.</li>
+                            <li>Analogi: Seperti <em>pikiran &amp; pengetahuan</em>.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Contoh Software & Fungsinya -->
+                <h3 class="font-bold text-slate-800 mb-3">Contoh Jenis Software &amp; Fungsinya:</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+                        <span class="font-bold text-slate-800 block">🪟 Sistem Operasi</span>
+                        <span class="text-slate-600 text-xs">Mengatur seluruh kerja komputer (Windows, macOS, Linux, Android).</span>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+                        <span class="font-bold text-slate-800 block">📝 Pengolah Kata &amp; Angka</span>
+                        <span class="text-slate-600 text-xs">Membuat dokumen &amp; menghitung (Word, Docs, Excel, Spreadsheet).</span>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+                        <span class="font-bold text-slate-800 block">🎨 Desain &amp; Multimedia</span>
+                        <span class="text-slate-600 text-xs">Membuat poster, edit foto &amp; video (Canva, Photoshop, CapCut).</span>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+                        <span class="font-bold text-slate-800 block">🌐 Browser &amp; Utilitas</span>
+                        <span class="text-slate-600 text-xs">Jelajah internet &amp; keamanan (Chrome, Zoom, Antivirus, WinRAR).</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kuis Interaktif Pilih Software -->
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-800">🎮 Tantangan: Pilih Software yang Tepat!</h3>
+                        <p class="text-sm text-slate-600">Baca kebutuhan sehari-hari di bawah ini, lalu pilih aplikasi yang paling cocok.</p>
+                    </div>
+                    <span id="quiz-progress" class="bg-indigo-100 text-indigo-700 font-bold text-xs px-3 py-1.5 rounded-full">Soal 1 / 10</span>
+                </div>
+
+                <div id="quiz-container" class="bg-gradient-to-br from-slate-50 to-indigo-50 rounded-2xl p-5 border border-indigo-100">
+                    <p class="text-xs font-bold uppercase tracking-wider text-indigo-500 mb-1">Kasus / Kebutuhan:</p>
+                    <h4 id="quiz-scenario" class="text-lg md:text-xl font-bold text-slate-800 mb-5"></h4>
+                    
+                    <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4"></div>
+
+                    <div id="quiz-feedback" class="hidden p-4 rounded-xl text-sm font-medium mb-4"></div>
+
+                    <div class="flex justify-end">
+                        <button id="quiz-next-btn" onclick="nextQuiz()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 rounded-xl transition-colors shadow-sm">
+                            Soal Berikutnya →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hasil Akhir Kuis -->
+                <div id="quiz-result" class="hidden text-center py-8 bg-emerald-50 rounded-2xl border border-emerald-200">
+                    <div class="text-5xl mb-3">🏆</div>
+                    <h4 class="text-2xl font-extrabold text-emerald-800 mb-1">Hebat! Kamu Selesai!</h4>
+                    <p class="text-emerald-700 mb-4">Skor akhir kamu: <strong id="quiz-final-score" class="text-xl">0</strong> / 10</p>
+                    <button onclick="restartQuiz()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-2.5 rounded-xl transition-colors shadow-sm">
+                        🔄 Coba Kuis Lagi
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- BAGIAN 4: BAGAIMANA KOMPUTER BEKERJA (SIMULASI)       -->
+        <!-- ===================================================== -->
+        <section id="section-4" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100">
+                <h2 class="text-2xl font-extrabold text-slate-800 mb-2">Bagian 4: Bagaimana Komputer Bekerja?</h2>
+                <p class="text-slate-600 text-sm mb-5">
+                    Komputer bekerja mengikuti siklus pengolahan data: <strong>Input → Memory (RAM) → Proses (CPU) → Output</strong>. Pilih contoh skenario di bawah ini, lalu klik tombol <strong>Mulai Simulasi</strong> untuk melihat prosesnya langkah demi langkah!
+                </p>
+
+                <!-- Pilihan Skenario -->
+                <div class="flex flex-wrap gap-3 mb-6">
+                    <button onclick="selectScenario('calc')" id="scen-btn-calc" class="scen-btn px-4 py-2.5 rounded-xl text-sm font-bold border-2 border-indigo-600 bg-indigo-50 text-indigo-700 transition-all">
+                        🧮 Skenario 1: Menghitung 15 + 25
+                    </button>
+                    <button onclick="selectScenario('type')" id="scen-btn-type" class="scen-btn px-4 py-2.5 rounded-xl text-sm font-bold border-2 border-slate-200 bg-white text-slate-600 hover:border-indigo-300 transition-all">
+                        💬 Skenario 2: Mengetik Pesan "Halo"
+                    </button>
+                </div>
+
+                <!-- Visual Step-by-Step -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <!-- Step 1: Input -->
+                    <div id="sim-step-1" class="sim-step bg-white border-2 border-slate-200 rounded-2xl p-4 transition-all duration-300">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">Step 1</span>
+                            <span class="text-2xl">⌨️</span>
+                        </div>
+                        <h3 class="font-extrabold text-slate-800 mb-1">Input</h3>
+                        <p id="sim-text-1" class="text-xs text-slate-600 leading-relaxed">Data masuk ke komputer melalui perangkat input.</p>
+                    </div>
+
+                    <!-- Step 2: Memory (RAM) -->
+                    <div id="sim-step-2" class="sim-step bg-white border-2 border-slate-200 rounded-2xl p-4 transition-all duration-300">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Step 2</span>
+                            <span class="text-2xl">⚡</span>
+                        </div>
+                        <h3 class="font-extrabold text-slate-800 mb-1">Memory (RAM)</h3>
+                        <p id="sim-text-2" class="text-xs text-slate-600 leading-relaxed">Data disimpan sementara di RAM agar cepat diakses.</p>
+                    </div>
+
+                    <!-- Step 3: Proses (CPU) -->
+                    <div id="sim-step-3" class="sim-step bg-white border-2 border-slate-200 rounded-2xl p-4 transition-all duration-300">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">Step 3</span>
+                            <span class="text-2xl">🧠</span>
+                        </div>
+                        <h3 class="font-extrabold text-slate-800 mb-1">Proses (CPU)</h3>
+                        <p id="sim-text-3" class="text-xs text-slate-600 leading-relaxed">CPU mengolah data sesuai perintah program.</p>
+                    </div>
+
+                    <!-- Step 4: Output -->
+                    <div id="sim-step-4" class="sim-step bg-white border-2 border-slate-200 rounded-2xl p-4 transition-all duration-300">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">Step 4</span>
+                            <span class="text-2xl">🖥️</span>
+                        </div>
+                        <h3 class="font-extrabold text-slate-800 mb-1">Output</h3>
+                        <p id="sim-text-4" class="text-xs text-slate-600 leading-relaxed">Hasil olahan ditampilkan kepada pengguna.</p>
+                    </div>
+                </div>
+
+                <!-- Layar Simulasi & Kontrol -->
+                <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 mb-4 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="space-y-1 text-center md:text-left">
+                        <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider" id="sim-status-label">Siap Dimulai</span>
+                        <p class="text-base md:text-lg font-bold" id="sim-status-desc">Klik tombol "Langkah Berikutnya" atau "Putar Otomatis" untuk menjalankan simulasi.</p>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-2 shrink-0">
+                        <button onclick="prevSimStep()" class="bg-slate-700 hover:bg-slate-600 text-white text-sm font-bold px-4 py-2 rounded-xl transition-colors">
+                            ← Mundur
+                        </button>
+                        <button onclick="nextSimStep()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold px-4 py-2 rounded-xl transition-colors">
+                            Langkah Berikutnya →
+                        </button>
+                        <button onclick="resetSim()" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm font-bold px-4 py-2 rounded-xl transition-colors">
+                            🔄 Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+        Media Pembelajaran Interaktif Informatika • SMP Kelas 7 • Materi Sistem Komputer
+    </footer>
+
+    <!-- ===================================================== -->
+    <!-- JAVASCRIPT LOGIKA INTERAKTIF                          -->
+    <!-- ===================================================== -->
+    <script>
+        // --- 1. NAVIGASI TAB ---
+        function switchTab(tabNum) {
+            for (let i = 1; i <= 4; i++) {
+                const sec = document.getElementById(`section-${i}`);
+                const btn = document.getElementById(`tab-btn-${i}`);
+                if (i === tabNum) {
+                    sec.classList.remove('hidden');
+                    btn.className = 'tab-btn px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all bg-white text-blue-700 shadow-md';
+                } else {
+                    sec.classList.add('hidden');
+                    btn.className = 'tab-btn px-3 py-2 rounded-xl text-xs md:text-sm font-bold transition-all bg-white/15 hover:bg-white/25 text-white';
+                }
+            }
+        }
+
+        // --- 2. BAGIAN 1: DATA & FUNGSI EXPLORE HARDWARE ---
+        const hardwareData = {
+            monitor: {
+                name: 'Monitor',
+                badge: 'Output Device',
+                emoji: '🖥️',
+                func: 'Menampilkan hasil pengolahan data dari komputer dalam bentuk visual (teks, gambar, dan video) agar bisa dilihat oleh pengguna.',
+                example: 'Saat kamu menonton video pembelajaran atau membaca tugas yang sedang diketik.'
+            },
+            cpu: {
+                name: 'CPU (Central Processing Unit)',
+                badge: 'Processing Device',
+                emoji: '🧠',
+                func: 'Berperan sebagai "otak" komputer yang menjalankan semua perhitungan logika, matematika, dan mengatur kerja komponen lain.',
+                example: 'Menghitung rumus di Excel atau memproses perintah saat kamu membuka aplikasi.'
+            },
+            keyboard: {
+                name: 'Keyboard',
+                badge: 'Input Device',
+                emoji: '⌨️',
+                func: 'Digunakan untuk memasukkan data berupa huruf, angka, simbol, serta perintah pintasan ke dalam komputer.',
+                example: 'Mengetik tugas makalah sekolah atau mencari materi di Google.'
+            },
+            mouse: {
+                name: 'Mouse',
+                badge: 'Input Device',
+                emoji: '🖱️',
+                func: 'Menggerakkan kursor (penunjuk) di layar untuk memilih, mengeklik, atau menyeret ikon dan menu.',
+                example: 'Mengeklik tombol "Simpan" atau menggambar bentuk di aplikasi desain.'
+            },
+            speaker: {
+                name: 'Speaker',
+                badge: 'Output Device',
+                emoji: '🔊',
+                func: 'Mengubah data digital menjadi gelombang suara (audio) yang bisa didengar oleh telinga manusia.',
+                example: 'Mendengarkan musik, efek suara game, atau penjelasan suara dari video guru.'
+            },
+            printer: {
+                name: 'Printer',
+                badge: 'Output Device',
+                emoji: '🖨️',
+                func: 'Mencetak dokumen digital dari komputer (seperti teks atau foto) ke atas kertas fisik.',
+                example: 'Saat kamu mencetak tugas makalah atau poster kegiatan sekolah untuk ditempel di mading.'
+            },
+            ram: {
+                name: 'RAM (Random Access Memory)',
+                badge: 'Memory / Penyimpanan Sementara',
+                emoji: '⚡',
+                func: 'Menyimpan data dan aplikasi sementara saat komputer sedang menyala dan digunakan agar proses kerja CPU menjadi cepat.',
+                example: 'Saat kamu membuka banyak tab browser sekaligus sambil mendengarkan musik tanpa komputer menjadi lambat.'
+            },
+            motherboard: {
+                name: 'Motherboard',
+                badge: 'Papan Induk',
+                emoji: '🎛️',
+                func: 'Papan sirkuit utama yang menghubungkan semua komponen komputer (CPU, RAM, penyimpanan, dan kartu grafis) agar bisa saling berkomunikasi.',
+                example: 'Seperti rangka dan jalur listrik di rumah yang menghubungkan semua ruangan dan peralatan elektronik.'
+            },
+            soundcard: {
+                name: 'Sound Card',
+                badge: 'Processing Audio',
+                emoji: '🎵',
+                func: 'Mengolah data digital menjadi sinyal suara (audio) untuk speaker/headset, serta mengolah suara dari mikrofon menjadi data digital.',
+                example: 'Saat suara musik terdengar jernih di headset atau suaramu terekam jelas saat presentasi online.'
+            },
+            graphiccard: {
+                name: 'Graphic Card (VGA / GPU)',
+                badge: 'Processing Grafis',
+                emoji: '🎮',
+                func: 'Mengolah data grafis, gambar, animasi, dan video agar tampil mulus, tajam, dan berwarna di layar monitor.',
+                example: 'Saat kamu bermain game 3D atau mengedit video tugas sekolah agar gambarnya tidak patah-patah.'
+            }
+        };
+
+        function exploreHardware(key) {
+            const data = hardwareData[key];
+            if (!data) return;
+
+            document.querySelectorAll('.hw-card').forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById(`hw-btn-${key}`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            document.getElementById('hw-detail-emoji').textContent = data.emoji;
+            document.getElementById('hw-detail-badge').textContent = data.badge;
+            document.getElementById('hw-detail-name').textContent = data.name;
+            document.getElementById('hw-detail-func').textContent = data.func;
+            document.getElementById('hw-detail-example').textContent = data.example;
+        }
+
+        // --- 3. BAGIAN 2: GAME DRAG & DROP KATEGORI HARDWARE ---
+        const dragItemsData = [
+            { id: 'item-keyboard', name: 'Keyboard', emoji: '⌨️', category: 'input' },
+            { id: 'item-mouse', name: 'Mouse', emoji: '🖱️', category: 'input' },
+            { id: 'item-cpu', name: 'CPU', emoji: '🧠', category: 'process' },
+            { id: 'item-ram', name: 'RAM', emoji: '⚡', category: 'process' },
+            { id: 'item-monitor', name: 'Monitor', emoji: '🖥️', category: 'output' },
+            { id: 'item-printer', name: 'Printer', emoji: '🖨️', category: 'output' },
+            { id: 'item-hdd', name: 'Harddisk / SSD', emoji: '💽', category: 'storage' },
+            { id: 'item-flashdisk', name: 'Flashdisk', emoji: '💾', category: 'storage' }
+        ];
+
+        let dragScore = 0;
+        let selectedItemId = null; // Untuk dukungan klik/tap di HP
+
+        function initDragGame() {
+            const pool = document.getElementById('draggable-pool');
+            pool.innerHTML = '';
+            document.querySelectorAll('.zone-items').forEach(z => z.innerHTML = '');
+            dragScore = 0;
+            selectedItemId = null;
+            document.getElementById('drag-score').textContent = dragScore;
+            hideDragFeedback();
+
+            // Acak urutan item
+            const shuffled = [...dragItemsData].sort(() => Math.random() - 0.5);
+
+            shuffled.forEach(item => {
+                const el = document.createElement('div');
+                el.id = item.id;
+                el.draggable = true;
+                el.dataset.category = item.category;
+                el.className = 'draggable-item bg-white border-2 border-slate-200 hover:border-blue-400 px-3.5 py-2 rounded-xl shadow-sm font-bold text-sm text-slate-700 flex items-center gap-2 select-none';
+                el.innerHTML = `<span>${item.emoji}</span><span>${item.name}</span>`;
+
+                // Event Drag (PC/Laptop)
+                el.addEventListener('dragstart', e => {
+                    e.dataTransfer.setData('text/plain', item.id);
+                    selectedItemId = item.id;
+                });
+
+                // Event Klik/Tap (HP/Tablet)
+                el.addEventListener('click', e => {
+                    e.stopPropagation();
+                    if (el.parentElement.id !== 'draggable-pool') return;
+                    document.querySelectorAll('.draggable-item').forEach(d => d.classList.remove('ring-4', 'ring-blue-300'));
+                    el.classList.add('ring-4', 'ring-blue-300');
+                    selectedItemId = item.id;
+                });
+
+                pool.appendChild(el);
+            });
+
+            // Pasang event drop pada setiap zona
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                zone.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    zone.classList.add('drag-over');
+                });
+                zone.addEventListener('dragleave', () => {
+                    zone.classList.remove('drag-over');
+                });
+                zone.addEventListener('drop', e => {
+                    e.preventDefault();
+                    zone.classList.remove('drag-over');
+                    const itemId = e.dataTransfer.getData('text/plain');
+                    checkDrop(itemId, zone.dataset.category);
+                });
+            });
+        }
+
+        function handleZoneClick(category) {
+            if (selectedItemId) {
+                checkDrop(selectedItemId, category);
+            }
+        }
+
+        function checkDrop(itemId, targetCategory) {
+            const el = document.getElementById(itemId);
+            if (!el || el.parentElement.id !== 'draggable-pool') return;
+
+            const correctCategory = el.dataset.category;
+            el.classList.remove('ring-4', 'ring-blue-300');
+
+            if (correctCategory === targetCategory) {
+                el.draggable = false;
+                el.className = 'bg-white border border-emerald-300 px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-700 flex items-center gap-2 shadow-sm';
+                document.getElementById(`zone-${targetCategory}`).appendChild(el);
+                dragScore++;
+                document.getElementById('drag-score').textContent = dragScore;
+                showDragFeedback(`✅ Benar! ${el.textContent.trim()} termasuk kategori yang tepat.`, 'success');
+                if (dragScore === dragItemsData.length) {
+                    showDragFeedback('🎉 Luar biasa! Semua perangkat berhasil kamu kelompokkan dengan benar!', 'success');
+                }
+            } else {
+                showDragFeedback(`❌ Kurang tepat! Coba pikirkan kembali fungsi dari ${el.textContent.trim()}.`, 'error');
+            }
+            selectedItemId = null;
+        }
+
+        function showDragFeedback(msg, type) {
+            const fb = document.getElementById('drag-feedback');
+            fb.textContent = msg;
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+            if (type === 'success') {
+                fb.classList.add('bg-emerald-100', 'text-emerald-800');
+            } else {
+                fb.classList.add('bg-rose-100', 'text-rose-800');
+            }
+        }
+
+        function hideDragFeedback() {
+            document.getElementById('drag-feedback').classList.add('hidden');
+        }
+
+        function resetDragGame() {
+            initDragGame();
+        }
+
+        // --- 4. BAGIAN 3: KUIS 10 KASUS SOFTWARE ---
+        const quizData = [
+            {
+                scenario: '"Saya ingin membuat poster untuk kegiatan pentas seni sekolah."',
+                options: [
+                    { name: 'Canva', icon: '🎨', correct: true },
+                    { name: 'Microsoft Excel', icon: '📊', correct: false },
+                    { name: 'Windows Media Player', icon: '🎵', correct: false },
+                    { name: 'Google Chrome', icon: '🌐', correct: false }
+                ],
+                explanation: 'Tepat! Canva adalah aplikasi desain grafis yang sangat praktis untuk membuat poster.'
+            },
+            {
+                scenario: '"Ibu guru ingin menghitung rata-rata nilai ulangan satu kelas secara otomatis."',
+                options: [
+                    { name: 'Microsoft Word', icon: '📝', correct: false },
+                    { name: 'Microsoft Excel / Google Sheets', icon: '📊', correct: true },
+                    { name: 'Paint', icon: '🖌️', correct: false },
+                    { name: 'Zoom', icon: '📹', correct: false }
+                ],
+                explanation: 'Benar! Excel atau Google Sheets adalah software pengolah angka dengan fitur rumus otomatis.'
+            },
+            {
+                scenario: '"Saya harus mengetik tugas makalah Bahasa Indonesia lengkap dengan daftar isi."',
+                options: [
+                    { name: 'Spotify', icon: '🎧', correct: false },
+                    { name: 'CapCut', icon: '🎬', correct: false },
+                    { name: 'Microsoft Word / Google Docs', icon: '📝', correct: true },
+                    { name: 'WinRAR', icon: '🗜️', correct: false }
+                ],
+                explanation: 'Bagus! Word atau Google Docs adalah software pengolah kata untuk membuat dokumen teks.'
+            },
+            {
+                scenario: '"Saya ingin mencari informasi tentang sejarah komputer di internet."',
+                options: [
+                    { name: 'Notepad', icon: '📄', correct: false },
+                    { name: 'Microsoft PowerPoint', icon: '📽️', correct: false },
+                    { name: 'Google Chrome / Browser', icon: '🌐', correct: true },
+                    { name: 'WinRAR', icon: '🗜️', correct: false }
+                ],
+                explanation: 'Betul sekali! Browser seperti Google Chrome digunakan untuk menjelajahi internet.'
+            },
+            {
+                scenario: '"Besok ada tugas presentasi di depan kelas. Saya ingin membuat slide yang menarik."',
+                options: [
+                    { name: 'Microsoft PowerPoint / Google Slides', icon: '📽️', correct: true },
+                    { name: 'Microsoft Excel', icon: '📊', correct: false },
+                    { name: 'Spotify', icon: '🎧', correct: false },
+                    { name: 'Kalkulator', icon: '🧮', correct: false }
+                ],
+                explanation: 'Tepat! PowerPoint atau Google Slides dibuat khusus untuk menyusun slide presentasi.'
+            },
+            {
+                scenario: '"Saya ingin mengedit video dokumentasi kegiatan ekstrakurikuler sekolah."',
+                options: [
+                    { name: 'Microsoft Word', icon: '📝', correct: false },
+                    { name: 'CapCut / Filmora', icon: '🎬', correct: true },
+                    { name: 'Google Chrome', icon: '🌐', correct: false },
+                    { name: 'Antivirus', icon: '🛡️', correct: false }
+                ],
+                explanation: 'Benar! CapCut atau Filmora adalah software editing video yang populer dan mudah dipakai.'
+            },
+            {
+                scenario: '"Komputer terasa lambat dan saya khawatir ada virus dari flashdisk teman."',
+                options: [
+                    { name: 'Windows Defender / Antivirus', icon: '🛡️', correct: true },
+                    { name: 'Canva', icon: '🎨', correct: false },
+                    { name: 'Zoom Meeting', icon: '📹', correct: false },
+                    { name: 'Google Docs', icon: '📝', correct: false }
+                ],
+                explanation: 'Pintar! Antivirus adalah software utilitas untuk memindai dan mengamankan komputer dari virus.'
+            },
+            {
+                scenario: '"Saya ingin mengikuti kelas belajar online bersama guru dan teman-teman secara langsung."',
+                options: [
+                    { name: 'Paint', icon: '🖌️', correct: false },
+                    { name: 'WinRAR', icon: '🗜️', correct: false },
+                    { name: 'Zoom / Google Meet', icon: '📹', correct: true },
+                    { name: 'Notepad', icon: '📄', correct: false }
+                ],
+                explanation: 'Benar! Zoom atau Google Meet adalah aplikasi video conference untuk pertemuan online.'
+            },
+            {
+                scenario: '"Saya harus mengirim banyak file foto sekaligus, jadi ukurannya perlu diperkecil (di-zip)."',
+                options: [
+                    { name: 'VLC Media Player', icon: '🎞️', correct: false },
+                    { name: 'WinRAR / 7-Zip', icon: '🗜️', correct: true },
+                    { name: 'Spotify', icon: '🎧', correct: false },
+                    { name: 'Microsoft PowerPoint', icon: '📽️', correct: false }
+                ],
+                explanation: 'Tepat! WinRAR atau 7-Zip berfungsi untuk mengompres (memperkecil ukuran) dan menggabungkan file.'
+            },
+            {
+                scenario: '"Saya ingin menonton file video rekaman pelajaran yang sudah diunduh di laptop."',
+                options: [
+                    { name: 'Microsoft Excel', icon: '📊', correct: false },
+                    { name: 'Google Docs', icon: '📝', correct: false },
+                    { name: 'VLC Media Player', icon: '🎬', correct: true },
+                    { name: 'Calculator', icon: '🧮', correct: false }
+                ],
+                explanation: 'Bagus! VLC Media Player adalah software pemutar video dan audio yang mendukung banyak format file.'
+            }
+        ];
+
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function loadQuiz() {
+            const q = quizData[currentQuizIdx];
+            quizAnswered = false;
+            document.getElementById('quiz-progress').textContent = `Soal ${currentQuizIdx + 1} / ${quizData.length}`;
+            document.getElementById('quiz-scenario').textContent = q.scenario;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-opt-btn bg-white hover:bg-indigo-50 border-2 border-slate-200 hover:border-indigo-400 rounded-xl p-3.5 text-left font-bold text-slate-700 flex items-center gap-3 transition-all';
+                btn.innerHTML = `<span class="text-2xl">${opt.icon}</span><span>${opt.name}</span>`;
+                btn.onclick = () => selectQuizAnswer(btn, opt.correct, q.explanation);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+        }
+
+        function selectQuizAnswer(btn, isCorrect, explanation) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const fb = document.getElementById('quiz-feedback');
+            fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'bg-rose-100', 'text-rose-800');
+
+            document.querySelectorAll('.quiz-opt-btn').forEach(b => b.disabled = true);
+
+            if (isCorrect) {
+                quizScore++;
+                btn.classList.remove('bg-white', 'border-slate-200');
+                btn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-800');
+                fb.classList.add('bg-emerald-100', 'text-emerald-800');
+                fb.textContent = `✅ ${explanation}`;
+            } else {
+                btn.classList.remove('bg-white', 'border-slate-200');
+                btn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-800');
+                fb.classList.add('bg-rose-100', 'text-rose-800');
+                fb.textContent = `❌ Kurang tepat. ${explanation}`;
+            }
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.textContent = currentQuizIdx < quizData.length - 1 ? 'Soal Berikutnya →' : 'Lihat Hasil Akhir 🏆';
+        }
+
+        function nextQuiz() {
+            if (currentQuizIdx < quizData.length - 1) {
+                currentQuizIdx++;
+                loadQuiz();
+            } else {
+                document.getElementById('quiz-container').classList.add('hidden');
+                document.getElementById('quiz-result').classList.remove('hidden');
+                document.getElementById('quiz-final-score').textContent = quizScore;
+            }
+        }
+
+        function restartQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            loadQuiz();
+        }
+
+        // --- 5. BAGIAN 4: SIMULASI CARA KERJA KOMPUTER ---
+        const scenarios = {
+            calc: [
+                { title: 'Step 1: Input', desc: 'Kamu menekan tombol "1", "5", "+", "2", "5", dan "=" di Keyboard atau Mouse pada aplikasi kalkulator.' },
+                { title: 'Step 2: Memory (RAM)', desc: 'Angka 15, simbol +, dan angka 25 disimpan sementara di RAM agar siap diambil oleh CPU.' },
+                { title: 'Step 3: Proses (CPU)', desc: 'Bagian ALU di dalam CPU menjumlahkan angka 15 + 25 dan mendapatkan hasil: 40.' },
+                { title: 'Step 4: Output', desc: 'Hasil perhitungan angka "40" dikirim ke layar Monitor agar bisa kamu baca.' }
+            ],
+            type: [
+                { title: 'Step 1: Input', desc: 'Kamu menekan tombol huruf H, A, L, dan O pada Keyboard.' },
+                { title: 'Step 2: Memory (RAM)', desc: 'Kode biner dari huruf H-A-L-O disimpan sementara di RAM bersama aplikasi chat.' },
+                { title: 'Step 3: Proses (CPU)', desc: 'CPU mengolah kode biner tersebut dan memerintahkan Graphic Card untuk menggambar bentuk huruf "Halo".' },
+                { title: 'Step 4: Output', desc: 'Kata "Halo" muncul secara jelas di layar Monitor sesuai yang kamu ketik.' }
+            ]
+        };
+
+        let activeScenario = 'calc';
+        let currentSimStep = 0; // 0 = belum mulai, 1..4 = step aktif
+
+        function selectScenario(key) {
+            activeScenario = key;
+            document.querySelectorAll('.scen-btn').forEach(btn => {
+                btn.className = 'scen-btn px-4 py-2.5 rounded-xl text-sm font-bold border-2 border-slate-200 bg-white text-slate-600 hover:border-indigo-300 transition-all';
+            });
+            const activeBtn = document.getElementById(`scen-btn-${key}`);
+            activeBtn.className = 'scen-btn px-4 py-2.5 rounded-xl text-sm font-bold border-2 border-indigo-600 bg-indigo-50 text-indigo-700 transition-all';
+            resetSim();
+        }
+
+        function updateSimUI() {
+            const steps = scenarios[activeScenario];
+            for (let i = 1; i <= 4; i++) {
+                const el = document.getElementById(`sim-step-${i}`);
+                if (i === currentSimStep) {
+                    el.classList.add('active-step');
+                } else {
+                    el.classList.remove('active-step');
+                }
+            }
+
+            if (currentSimStep === 0) {
+                document.getElementById('sim-status-label').textContent = 'Siap Dimulai';
+                document.getElementById('sim-status-desc').textContent = 'Klik tombol "Langkah Berikutnya" untuk melihat proses langkah demi langkah.';
+            } else {
+                const data = steps[currentSimStep - 1];
+                document.getElementById('sim-status-label').textContent = data.title;
+                document.getElementById('sim-status-desc').textContent = data.desc;
+            }
+        }
+
+        function nextSimStep() {
+            if (currentSimStep < 4) {
+                currentSimStep++;
+            } else {
+                currentSimStep = 1;
+            }
+            updateSimUI();
+        }
+
+        function prevSimStep() {
+            if (currentSimStep > 1) {
+                currentSimStep--;
+            } else {
+                currentSimStep = 0;
+            }
+            updateSimUI();
+        }
+
+        function resetSim() {
+            currentSimStep = 0;
+            updateSimUI();
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function() {
+            initDragGame();
+            loadQuiz();
+            updateSimUI();
+        };
+    </script>
+</body>
+</html>
